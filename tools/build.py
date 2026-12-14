@@ -7,10 +7,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'tools/publications.json'
 PAGE = ROOT / 'index.html'
 
-# CCF 7th edition (2026), Human-Computer Interaction and Pervasive Computing.
-# Only full conference papers are eligible. Match the exact venue, never a prefix.
-CCF_LIST = 'https://www.ccf.org.cn/Academic_Evaluation/By_category/'
-CCF_CONFERENCES = {'CHI': 'A', 'UIST': 'A', 'IDC': 'C'}
 FORMATS_ZH = {
     'Journal': '期刊论文', 'Paper': '会议论文', 'Preprint': '预印本',
     'Poster': '海报', 'Workshop': '研讨会', 'Demo': '演示',
@@ -53,12 +49,6 @@ def row(p, order):
              if p.get('award') else '')
     kind = p['type']
     venue = escape(p['venue'])
-    badge = ''
-    if kind == 'Paper' and venue in CCF_CONFERENCES:
-        rank = CCF_CONFERENCES[venue]
-        badge = (f' <a class="ccf" href="{CCF_LIST}" target="_blank" rel="noopener" '
-                 f'title="China Computer Federation · Class {rank} conference (7th edition)" '
-                 f'data-zh-title="中国计算机学会推荐 {rank} 类国际学术会议（第七版）">CCF-{rank}</a>')
     label = {'anchoring': 'OpenReview', 'boundary-aware': 'Program'}.get(pid)
     if not label:
         label = 'arXiv' if kind == 'Preprint' else ('Paper' if kind in ('Paper', 'Journal') else 'DOI')
@@ -71,7 +61,7 @@ def row(p, order):
     return f'''              <li id="{pid}" data-year="{p['year']}" data-type="{kind}" data-order="{order}" class="{'selected' if photo else 'additional'}">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">{venue} {p['year']}</span>{badge} <span class="format" data-zh="{FORMATS_ZH[kind]}">{kind}</span>{award}</div>
+                    <div class="periodical"><span class="venue">{venue} {p['year']}</span> <span class="format" data-zh="{FORMATS_ZH[kind]}">{kind}</span>{award}</div>
                     <h4 class="title"><a href="{url}" target="_blank" rel="noopener" data-zh="{escape(p['title_zh'])}">{title}</a></h4>
                     <p class="author">{authors}</p>
                     <div class="links">{' '.join(links)}</div>

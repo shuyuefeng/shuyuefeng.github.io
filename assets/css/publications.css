@@ -29,14 +29,6 @@
 .pub-copy { min-width: 0 }
 .periodical { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 0; font-size: .75rem; font-weight: 470; color: var(--muted); line-height: 1.4; letter-spacing: .015em }
 .venue { color: var(--accent); font-size: .72rem; text-transform: uppercase; letter-spacing: .075em; font-weight: 570 }
-.ccf {
-  display: inline-block; margin-left: 8px; padding: 2px 5px;
-  font-size: .67rem; font-weight: 550; line-height: 1.15; letter-spacing: .045em;
-  color: var(--accent); white-space: nowrap; border-radius: 3px;
-  border: 1px solid var(--rule);
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
-}
-.ccf:hover, .ccf:focus-visible { border-color: currentColor }
 .format::before, .award::before { content: "·"; margin: 0 8px; color: var(--muted) }
 .award { color: var(--accent) }
 .title { font-size: clamp(1.08rem,1.5vw,1.235rem); font-weight: 550; letter-spacing: -.023em; line-height: 1.32; color: var(--ink); margin: 9px 0 0; text-wrap: balance }
