@@ -29,6 +29,14 @@
 .pub-copy { min-width: 0 }
 .periodical { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 0; font-size: .75rem; font-weight: 470; color: var(--muted); line-height: 1.4; letter-spacing: .015em }
 .venue { color: var(--accent); font-size: .72rem; text-transform: uppercase; letter-spacing: .075em; font-weight: 570 }
+.ccf {
+  display: inline-block; margin-left: 8px; padding: 2px 5px;
+  font-size: .67rem; font-weight: 550; line-height: 1.15; letter-spacing: .045em;
+  color: var(--accent); white-space: nowrap; border-radius: 3px;
+  border: 1px solid var(--rule);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.ccf:hover, .ccf:focus-visible { border-color: currentColor }
 .format::before, .award::before { content: "·"; margin: 0 8px; color: var(--muted) }
 .award { color: var(--accent) }
 .title { font-size: clamp(1.08rem,1.5vw,1.235rem); font-weight: 550; letter-spacing: -.023em; line-height: 1.32; color: var(--ink); margin: 9px 0 0; text-wrap: balance }
@@ -37,6 +45,7 @@
 .author strong { font-weight: 570; white-space: nowrap; color: var(--body) }
 .links { flex-wrap: wrap; gap: 4px 18px; font-size: .81rem; line-height: 1.85; margin: 10px 0 -3px; font-weight: 480; letter-spacing: -.008em; color: var(--body) }
 .links a, .links button, .pub-footer a, .pub-footer button {
+  white-space: nowrap;
   text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px;
   text-underline-offset: .26em;
 }
@@ -69,13 +78,15 @@
 .group-heading { justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding-bottom: 15px; border-bottom: 1px solid var(--rule) }
 .group-total { margin-left: 4px; font-size: .79rem; vertical-align: .65em }
 .jump { font-size: .82rem; letter-spacing: -.01em; line-height: 2; color: var(--muted) }
-.jump span { display: inline-block; margin-left: .18em; color: var(--accent) }
+.jump span[aria-hidden] { display: inline-block; margin-left: .18em; color: var(--accent) }
 .publication-group+.publication-group { margin-top: 46px }
 .publication-group .bibliography li { padding-block: 22px }
 .publication-group [data-type="Paper"] .format { display: none }
 .publication-group .title { font-size: 1.125rem; margin-top: 6px; letter-spacing: -.025em; text-wrap: pretty }
 .publication-group .author { margin-top: 5px }
 .publication-group .links { margin-top: 8px }
+html:lang(zh) .title { letter-spacing: .006em; line-height: 1.52; text-wrap: pretty }
+html:lang(zh) .format, html:lang(zh) .award { letter-spacing: .035em }
 .publication-group li[hidden]+li:not([hidden]) { border-top: 0 }
 .publication-group li:not([hidden])~li:not([hidden]) { border-top: 1px solid var(--line) }
 
@@ -129,7 +140,7 @@ dialog::backdrop { background: rgb(21 20 18 / .46) }
 @media print {
   :root { --paper: white!important; --ink: black!important; --muted: #444!important; --body: #222!important; --accent: #333!important; --rule: #bbb!important; --line: #ddd!important }
   .wrapper { width: 100% }
-  .views,.filters,.jump,.pub-footer,.back,#theme,dialog,.links .cite { display: none!important }
+  .views,.filters,.jump,.pub-footer,.back,.preferences,dialog,.links .cite { display: none!important }
   .section-rail { position: static }
   .pub-row, .background dl>div { break-inside: avoid }
 }

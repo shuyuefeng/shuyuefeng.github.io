@@ -2,13 +2,18 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const root = document.documentElement;
+  const language = $('#language');
+  let chinese = false;
+  const localize = (en, zh) => chinese ? zh : en;
   const theme = $('#theme');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   let autoTheme = !root.dataset.theme;
   function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     theme.setAttribute("aria-pressed",String(dark));
-    theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    theme.setAttribute('aria-label', dark
+      ? localize('Switch to light theme', '切换至浅色模式')
+      : localize('Switch to dark theme', '切换至深色模式'));
     theme.title = theme.getAttribute('aria-label');
   }
   setTheme(autoTheme ? systemTheme.matches : root.dataset.theme === 'dark');
@@ -41,9 +46,11 @@
   const papers = groups.flatMap(group => group.rows);
   const featured = papers.filter(paper => paper.classList.contains('selected'))
     .sort((a,b) => Number(a.dataset.order) - Number(b.dataset.order));
+  // Search both versions regardless of which language is currently visible.
   const text = new Map(papers.map(paper => [paper, [
-    paper.querySelector('.title').textContent, paper.querySelector('.author').textContent,
-    paper.querySelector('.periodical').textContent, paper.querySelector('template').content.textContent
+    paper.querySelector('.title').textContent, paper.querySelector('.author').textContent, '冯书阅',
+    paper.querySelector('.periodical').textContent, paper.querySelector('template').content.textContent,
+    ...Array.from(paper.querySelectorAll('.title [data-zh], .periodical [data-zh]'), el => el.dataset.zh)
   ].join(' ').toLowerCase()]));
   const years = [...new Set(papers.map(p => p.dataset.year))].sort().reverse();
   years.forEach(y => year.add(new Option(y,y)));
@@ -83,8 +90,10 @@
     find.setAttribute('aria-expanded',String(!filters.hidden));
     more.hidden = full;
     results.classList.toggle('visually-hidden',filters.hidden || !!count);
-    results.textContent = count === 0 ? 'No matches. Try another keyword or year.' :
-      count + (full ? '' : ' selected') + (count === 1 ? ' publication' : ' publications');
+    results.textContent = count === 0
+      ? localize('No matches. Try another keyword or year.', '没有匹配的成果，请尝试其他关键词或年份。')
+      : localize(count + (full ? '' : ' selected') + (count === 1 ? ' publication' : ' publications'),
+          '共 ' + count + ' 项' + (full ? '' : '精选') + '成果');
   }
   function showList(showAll) {
     filters.hidden = true;
@@ -147,17 +156,72 @@
   $('#copy').addEventListener('click',async () => {
     try {
       await navigator.clipboard.writeText(output.textContent);
-      copyStatus.textContent = 'Copied';
+      copyStatus.textContent = localize('Copied', '已复制');
     } catch {
       const range = document.createRange();
       range.selectNodeContents(output);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      copyStatus.textContent = 'Citation selected. Use your device’s Copy command.';
+      copyStatus.textContent = localize('Citation selected. Use your device’s Copy command.', '已选中引用，请使用设备的复制功能。');
     }
   });
 
+
+  // Keep the original text and attributes for switching back without a reload.
+  const labels = Array.from(document.querySelectorAll('[data-zh]'), el => ({
+    el, en: el.textContent, zh: el.dataset.zh
+  }));
+  const attributes = ['aria-label', 'alt', 'title', 'placeholder', 'content'].flatMap(name =>
+    Array.from(document.querySelectorAll('[data-zh-' + name + ']'), el => ({
+      el, name, en: el.getAttribute(name), zh: el.getAttribute('data-zh-' + name)
+    }))
+  );
+  const englishProfile = Array.from(document.querySelectorAll('.intro h1, .intro > p'));
+  const chineseProfile = Array.from($('#profile-zh').content.children);
+
+  function setLanguage(lang) {
+    const nextChinese = lang === 'zh';
+    if (nextChinese === chinese) return;
+    chinese = nextChinese;
+    root.lang = localize('en-US', 'zh-CN');
+    language.textContent = localize('中文', 'EN');
+    language.lang = localize('zh-CN', 'en');
+    language.title = localize('切换至中文', 'Switch to English');
+    language.setAttribute('aria-label', language.title);
+    englishProfile.forEach((en, i) => {
+      const zh = chineseProfile[i];
+      if (chinese) en.replaceWith(zh);
+      else zh.replaceWith(en);
+    });
+    for (const {el, en, zh} of labels) {
+      el.textContent = localize(en, zh);
+      if (el.matches('.title a')) {
+        if (chinese) el.title = en;
+        else el.removeAttribute('title');
+        const cite = el.closest('.pub-copy').querySelector('.cite');
+        cite.setAttribute('aria-label', localize('BibTeX for ' + en, '《' + zh + '》的 BibTeX 引用'));
+      }
+    }
+    for (const {el, name, en, zh} of attributes) el.setAttribute(name, localize(en, zh));
+    setTheme(root.dataset.theme === 'dark');
+  }
+  function preferredLanguage() {
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (lang === 'en' || lang === 'zh') return lang;
+    try { return localStorage.getItem('sf-language'); } catch { return 'en'; }
+  }
+  language.addEventListener('click', () => {
+    const next = chinese ? 'en' : 'zh';
+    setLanguage(next);
+    render(full);
+    try { localStorage.setItem('sf-language', next); } catch {}
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(history.state, '', url);
+    }
+  });
 
   function followLink() {
     const id = location.hash.slice(1);
@@ -167,6 +231,7 @@
     item.scrollIntoView({block:'start'});
   }
   window.addEventListener('hashchange',followLink);
+  setLanguage(preferredLanguage());
   root.classList.add('js');
   showList(false);
   followLink();

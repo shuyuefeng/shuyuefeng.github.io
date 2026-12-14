@@ -3,6 +3,7 @@
     "id": "segrender",
     "year": 2026,
     "title": "SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation",
+    "title_zh": "SegRender：通过交互式分割精准控制扩散模型对产品部件与材质的局部重绘",
     "authors": [
       "Shuyue Feng",
       "Yufan Zhang",
@@ -16,6 +17,7 @@
     "url": "https://doi.org/10.1145/3829333.3847878",
     "image": "segrender.webp",
     "alt": "Two stages of a material edit on the same armchair.",
+    "alt_zh": "同一把扶手椅在材质编辑过程中的两个阶段。",
     "event": "https://sa2026.conference-schedule.org/?post_type=page&p=15&id=pos_149&sess=sess170",
     "booktitle": "SIGGRAPH Asia 2026 Posters",
     "pages": "1--3"
@@ -24,6 +26,7 @@
     "id": "anchoring",
     "year": 2026,
     "title": "Linguistic and Orientation Anchoring: Diagnosing VLM Failures in Fine-Grained Visual Matching",
+    "title_zh": "语言与朝向锚定效应：探究视觉语言模型在细粒度视觉匹配中的失误",
     "authors": [
       "Shuyue Feng",
       "Cedric Caremel",
@@ -37,12 +40,14 @@
     "pdf": "https://arxiv.org/pdf/2612.16273",
     "image": "anchoring.svg",
     "alt": "An illustration of a visual matching task with a reference shape and four rotated or reflected alternatives.",
+    "alt_zh": "视觉匹配任务示意图，包含一个参考图形和四个经过旋转或镜像的备选图形。",
     "booktitle": "2nd Workshop on Vision-Language Models for Real-World Applications at NeurIPS 2026"
   },
   {
     "id": "sfb-depth",
     "year": 2026,
     "title": "SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation",
+    "title_zh": "SFB-Depth 演示：评估并减少视频深度估计中远景物体被误作背景的现象",
     "authors": [
       "Xinyu Li",
       "Cedric Caremel",
@@ -61,6 +66,7 @@
     "id": "simteaching",
     "year": 2026,
     "title": "SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students",
+    "title_zh": "SimTeaching：通过与虚拟学生互动提升师范生教学能力的 AI 虚拟课堂",
     "authors": [
       "Kecheng Jin",
       "Hao Jiang",
@@ -83,6 +89,7 @@
     "id": "boundary-aware",
     "year": 2026,
     "title": "Boundary-Aware Video Depth Estimation for Far-Field Object Preservation",
+    "title_zh": "面向远景物体保留的边界感知视频深度估计",
     "authors": [
       "Xinyu Li",
       "Cedric Caremel",
@@ -99,6 +106,7 @@
     "id": "topostyle",
     "year": 2026,
     "title": "TopoStyle: Supporting Iterative Design with Generative AI for 2.5D Topology Optimization",
+    "title_zh": "TopoStyle：用生成式 AI 支持 2.5D 拓扑优化中的迭代设计",
     "authors": [
       "Shuyue Feng",
       "Cedric Caremel",
@@ -116,6 +124,7 @@
     "id": "sketch2topo",
     "year": 2026,
     "title": "Sketch2Topo: Diffusion-Model-Based Topology Optimization Using Hand-Drawn Inputs as Condition Constraints",
+    "title_zh": "Sketch2Topo：以手绘草图为条件约束的扩散模型拓扑优化方法",
     "authors": [
       "Shuyue Feng",
       "Cedric Caremel",
@@ -129,6 +138,7 @@
     "pdf": "https://arxiv.org/pdf/2603.18960",
     "image": "sketch2topo.webp",
     "alt": "A sketched seat constraint and the resulting chair with optimized supports.",
+    "alt_zh": "左侧是手绘座椅的约束条件，右侧是支撑结构优化后的椅子。",
     "booktitle": "Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems",
     "pages": "1--5"
   },
@@ -136,6 +146,7 @@
     "id": "dental-anxiety",
     "year": 2025,
     "title": "Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms",
+    "title_zh": "通过候诊室中的实体交互系统引导儿童行为，缓解牙科就诊焦虑",
     "authors": [
       "Weijia Lin",
       "Xueyan Cai",
@@ -159,6 +170,7 @@
     "id": "xstrings",
     "year": 2025,
     "title": "Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation",
+    "title_zh": "Xstrings：用于驱动、变形与操控的 3D 打印绳驱机构",
     "authors": [
       "Jiaji Li",
       "Shuyue Feng",
@@ -173,11 +185,13 @@
     "doi": "10.1145/3706598.3714282",
     "url": "https://doi.org/10.1145/3706598.3714282",
     "award": "Best Paper Honorable Mention",
+    "award_zh": "最佳论文荣誉提名",
     "project": "https://hcie.csail.mit.edu/research/xstrings/xstrings.html",
     "pdf": "https://groups.csail.mit.edu/hcie/files/research-projects/xstrings/xstrings.pdf",
     "video": "https://www.youtube.com/watch?v=EMMsmuC-xFU",
     "image": "xstrings.webp",
     "alt": "A cable-driven 3D-printed structure bending into a curve.",
+    "alt_zh": "绳索驱动的 3D 打印结构弯成弧形。",
     "booktitle": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
     "pages": "1--17"
   },
@@ -185,6 +199,7 @@
     "id": "tactstyle",
     "year": 2025,
     "title": "TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication",
+    "title_zh": "TactStyle：利用生成式 AI 为数字制造生成触觉纹理",
     "authors": [
       "Faraz Faruqi",
       "Maxine Perroni-Scharf",
@@ -203,6 +218,7 @@
     "video": "https://www.youtube.com/watch?v=vIMCwYZR7wY",
     "image": "tactstyle.webp",
     "alt": "An example of a 3D-printed vessel with a raised woven surface.",
+    "alt_zh": "带有凸起编织纹理的 3D 打印容器。",
     "booktitle": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
     "pages": "1--16"
   },
@@ -210,6 +226,7 @@
     "id": "xstrings-demo",
     "year": 2025,
     "title": "Demonstrating Xstrings: 3D Printing Cable-driven Mechanism for Actuation, Deformation, and Manipulation",
+    "title_zh": "Xstrings 演示：用于驱动、变形与操控的 3D 打印绳驱机构",
     "authors": [
       "Jiaji Li",
       "Shuyue Feng",
@@ -229,6 +246,7 @@
     "id": "tactstyle-demo",
     "year": 2025,
     "title": "Demonstration of TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication",
+    "title_zh": "TactStyle 演示：利用生成式 AI 为数字制造生成触觉纹理",
     "authors": [
       "Faraz Faruqi",
       "Maxine Perroni-Scharf",
@@ -249,6 +267,7 @@
     "id": "e-joint",
     "year": 2024,
     "title": "E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints",
+    "title_zh": "E-Joint：用带镀铜接头的 3D 打印导电部件组装大型交互物体",
     "authors": [
       "Xiaolong Li",
       "Cheng Yao",
@@ -273,6 +292,7 @@
     "id": "magnet-haptic",
     "year": 2024,
     "title": "Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices",
+    "title_zh": "Magnet Haptic：利用磁铁和导电墨水自制 VR 交互设备",
     "authors": [
       "Cheng Yao",
       "Shuyue Feng",
@@ -293,6 +313,7 @@
     "id": "origami",
     "year": 2024,
     "title": "Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami",
+    "title_zh": "利用 4D 打印折纸快速制作触觉与电信号输入界面",
     "authors": [
       "Shuyue Feng",
       "Tung D. Ta",
@@ -311,6 +332,7 @@
     "video": "https://www.youtube.com/watch?v=e8hApf5uLuw",
     "image": "origami.webp",
     "alt": "Folded input devices made from transparent printed sheets.",
+    "alt_zh": "用透明打印薄片折叠而成的输入设备。",
     "booktitle": "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems",
     "pages": "1--7"
   },
@@ -318,6 +340,7 @@
     "id": "intercircuit",
     "year": 2024,
     "title": "Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits",
+    "title_zh": "Intercircuit：利用腔体电镀快速制造复杂的高性能三维电路",
     "authors": [
       "Xiaolong Li",
       "Cheng Yao",
@@ -342,6 +365,7 @@
     "id": "mechcircuit",
     "year": 2023,
     "title": "MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets",
+    "title_zh": "MechCircuit：在激光切割物件中集成电子元件、机械结构与磁铁",
     "authors": [
       "Shuyue Feng",
       "Cheng Yao",
@@ -363,7 +387,9 @@
     "video": "https://www.youtube.com/watch?v=HQpzv5z07Ro",
     "image": "mechcircuit.webp",
     "alt": "A hand playing a laser-cut electronic instrument with magnetic switches.",
+    "alt_zh": "一只手正在演奏带有磁性开关的激光切割电子乐器。",
     "award": "Red Dot Design Award",
+    "award_zh": "红点设计奖",
     "booktitle": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems",
     "pages": "1--15"
   },
@@ -371,6 +397,7 @@
     "id": "mathkingdom",
     "year": 2023,
     "title": "MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game",
+    "title_zh": "MathKingdom：通过语音引导的家庭游戏帮助儿童学习数学语言",
     "authors": [
       "Wenjie Xu",
       "Jiayi Ma",

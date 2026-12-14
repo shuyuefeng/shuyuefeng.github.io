@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shuyue Feng · The University of Tokyo</title>
-  <meta name="description" content="Shuyue Feng is a second-year PhD student at the University of Tokyo studying diffusion models for multimodal content generation and physics-inspired structure and motion generation.">
+  <title data-zh="冯书阅 · 东京大学">Shuyue Feng · The University of Tokyo</title>
+  <meta name="description" data-zh-content="冯书阅，东京大学川原研究室博士二年级学生，研究基于扩散模型的多模态内容生成，以及物理启发的结构与动作生成。" content="Shuyue Feng is a second-year PhD student at the University of Tokyo studying diffusion models for multimodal content generation and physics-inspired structure and motion generation.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="./assets/img/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,13 +26,13 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
   </svg>
-  <a class="skip" href="#publications">Skip to publications</a>
+  <a class="skip" href="#publications" data-zh="跳至研究成果">Skip to publications</a>
   <main class="wrapper">
     <header id="about" class="spread">
       <div class="identity">
-        <img class="portrait" src="./assets/img/shuyue-feng.png" width="365" height="459" alt="Shuyue Feng" fetchpriority="high">
-        <div class="profiles" role="group" aria-label="Contact and research profiles">
-          <a href="mailto:shuyuefeng@akg.t.u-tokyo.ac.jp" title="shuyuefeng@akg.t.u-tokyo.ac.jp">Email</a>
+        <img class="portrait" src="./assets/img/shuyue-feng.png" width="365" height="459" alt="Shuyue Feng" data-zh-alt="冯书阅" fetchpriority="high">
+        <div class="profiles" role="group" aria-label="Contact and research profiles" data-zh-aria-label="联系方式与学术主页">
+          <a href="mailto:shuyuefeng@akg.t.u-tokyo.ac.jp" title="shuyuefeng@akg.t.u-tokyo.ac.jp" data-zh="邮箱">Email</a>
           <a href="https://github.com/shuyuefeng" target="_blank" rel="noopener">GitHub</a>
           <a href="https://orcid.org/0000-0002-6720-5356" target="_blank" rel="noopener">ORCID</a>
           <a href="https://dblp.org/pid/344/8931.html" target="_blank" rel="noopener">DBLP</a>
@@ -40,45 +40,54 @@
       </div>
       <div class="intro">
         <div class="name-row"><h1>Shuyue Feng <span lang="zh-Hans">冯书阅</span></h1>
-          <button class="icon-button js-only" type="button" id="theme" aria-label="Switch color theme"><svg class="ico" aria-hidden="true"><use href="#i-theme"></use></svg></button>
+          <div class="preferences js-only">
+            <button type="button" id="language" lang="zh-CN" aria-label="切换至中文" title="切换至中文">中文</button>
+            <button class="icon-button" type="button" id="theme" aria-label="Switch color theme"><svg class="ico" aria-hidden="true"><use href="#i-theme"></use></svg></button>
+          </div>
         </div>
         <p>I’m a second-year PhD student in the <a href="https://www.akg.t.u-tokyo.ac.jp/" target="_blank" rel="noopener">Kawahara Lab</a> <span class="university">at the <a href="https://www.u-tokyo.ac.jp/en/" target="_blank" rel="noopener">University of Tokyo</a>.</span></p>
         <p>My research focuses on computer vision and machine learning, especially diffusion-based systems for multimodal content generation. I’m particularly interested in how physical principles can guide the generation of structures and motion.</p>
         <p class="internship">I’m actively seeking <strong>research internships</strong> in visual generation or in motion generation for embodied AI. Feel free to <a href="mailto:shuyuefeng@akg.t.u-tokyo.ac.jp">get in touch</a>.</p>
       </div>
     </header>
+    <template id="profile-zh">
+      <h1>冯书阅 <span lang="en">Shuyue Feng</span></h1>
+      <p>我是<a href="https://www.u-tokyo.ac.jp/" target="_blank" rel="noopener">东京大学</a><a href="https://www.akg.t.u-tokyo.ac.jp/" target="_blank" rel="noopener">川原研究室</a>（Kawahara Lab）的博士二年级学生。</p>
+      <p>我的研究方向是计算机视觉与机器学习，重点研究基于扩散模型的多模态内容生成系统。最近，我对如何利用物理原理引导结构生成与动作生成很感兴趣。</p>
+      <p class="internship">我正在寻找视觉生成或动作生成（具身智能）方向的<strong>研究实习</strong>机会，欢迎<a href="mailto:shuyuefeng@akg.t.u-tokyo.ac.jp">与我联系</a>。</p>
+    </template>
     <section class="publications spread" id="publications" aria-labelledby="pub-heading">
       <div class="section-rail">
-        <h2 id="pub-heading">Publications</h2>
-        <div class="views js-only" role="group" aria-label="Publication list">
-          <button type="button" id="selected" aria-pressed="true">Selected</button>
-          <button type="button" id="all" aria-pressed="false">All <span class="count">18</span></button>
-          <button type="button" id="find" class="icon-button" aria-controls="filters" aria-expanded="false" aria-label="Search all publications" title="Search all publications"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></button>
+        <h2 id="pub-heading" data-zh="研究成果">Publications</h2>
+        <div class="views js-only" role="group" aria-label="Publication list" data-zh-aria-label="成果列表">
+          <button type="button" id="selected" aria-pressed="true" data-zh="精选">Selected</button>
+          <button type="button" id="all" aria-pressed="false"><span data-zh="全部">All</span> <span class="count">18</span></button>
+          <button type="button" id="find" class="icon-button" aria-controls="filters" aria-expanded="false" aria-label="Search all publications" data-zh-aria-label="搜索全部成果" title="Search all publications" data-zh-title="搜索全部成果"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></button>
         </div>
       </div>
       <div class="collection">
         <div class="filters" id="filters" hidden>
-          <label class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="query" aria-label="Search publications" placeholder="Title, author, or venue" autocomplete="off"></label>
-          <select id="year" aria-label="Publication year"><option value="">All years</option></select>
-          <button type="button" class="icon-button" id="close-search" aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+          <label class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="query" aria-label="Search publications" data-zh-aria-label="搜索研究成果" placeholder="Title, author, or venue" data-zh-placeholder="标题、作者、会议或期刊" autocomplete="off"></label>
+          <select id="year" aria-label="Publication year" data-zh-aria-label="发表年份"><option value="" data-zh="全部年份">All years</option></select>
+          <button type="button" class="icon-button" id="close-search" aria-label="Close search" data-zh-aria-label="关闭搜索"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
         </div>
         <p id="results" role="status" class="visually-hidden"></p>
         <div id="papers">
-          <ol id="highlights" class="bibliography" aria-label="Selected publications" hidden></ol>
+          <ol id="highlights" class="bibliography" aria-label="Selected publications" data-zh-aria-label="精选研究成果" hidden></ol>
           <!-- start publications -->
           <section id="research-papers" class="publication-group" aria-labelledby="research-papers-label">
             <div class="group-heading">
-              <h3 id="research-papers-label">Papers <span class="group-total">10</span></h3>
-              <a class="jump" href="#other-publications">Posters, Workshops &amp; Demos <span aria-hidden="true">↓</span></a>
+              <h3 id="research-papers-label"><span data-zh="论文">Papers</span> <span class="group-total">10</span></h3>
+              <a class="jump" href="#other-publications"><span data-zh="海报、研讨会与演示">Posters, Workshops &amp; Demos</span> <span aria-hidden="true">↓</span></a>
             </div>
             <ol class="bibliography">
               <li id="simteaching" data-year="2026" data-type="Journal" data-order="3" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">IJHCI 2026</span> <span class="format">Journal</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1080/10447318.2026.2631683" target="_blank" rel="noopener">SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students</a></h4>
+                    <div class="periodical"><span class="venue">IJHCI 2026</span> <span class="format" data-zh="期刊论文">Journal</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1080/10447318.2026.2631683" target="_blank" rel="noopener" data-zh="SimTeaching：通过与虚拟学生互动提升师范生教学能力的 AI 虚拟课堂">SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students</a></h4>
                     <p class="author">Kecheng Jin, Hao Jiang, Shang Shi, Shichao Huang, Haoye Dong, Yinqing Li, Xueyan Cai, Xiaolong Li, <strong>Shuyue Feng</strong>, Cheng Yao</p>
-                    <div class="links"><a href="https://doi.org/10.1080/10447318.2026.2631683" target="_blank" rel="noopener">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1080/10447318.2026.2631683" target="_blank" rel="noopener" data-zh="论文">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students">BibTeX</button></div>
                     <template>@article{jin2026simteaching,
   author = {Kecheng Jin and Hao Jiang and Shang Shi and Shichao Huang and Haoye Dong and Yinqing Li and Xueyan Cai and Xiaolong Li and Shuyue Feng and Cheng Yao},
   title = {{SimTeaching: An AI-Powered Virtual Classroom for Enhancing Pre-Service Teacher Training Through Interactive Virtual Students}},
@@ -94,10 +103,10 @@
               <li id="boundary-aware" data-year="2026" data-type="Paper" data-order="4" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">IEICE Society Conference 2026</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://pub.confit.atlas.jp/en/event/society2026/presentation/B-15-52" target="_blank" rel="noopener">Boundary-Aware Video Depth Estimation for Far-Field Object Preservation</a></h4>
+                    <div class="periodical"><span class="venue">IEICE Society Conference 2026</span> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://pub.confit.atlas.jp/en/event/society2026/presentation/B-15-52" target="_blank" rel="noopener" data-zh="面向远景物体保留的边界感知视频深度估计">Boundary-Aware Video Depth Estimation for Far-Field Object Preservation</a></h4>
                     <p class="author">Xinyu Li, Cedric Caremel, <strong>Shuyue Feng</strong>, Yoshihiro Kawahara</p>
-                    <div class="links"><a href="https://pub.confit.atlas.jp/en/event/society2026/presentation/B-15-52" target="_blank" rel="noopener">Program</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Boundary-Aware Video Depth Estimation for Far-Field Object Preservation">BibTeX</button></div>
+                    <div class="links"><a href="https://pub.confit.atlas.jp/en/event/society2026/presentation/B-15-52" target="_blank" rel="noopener" data-zh="会议日程">Program</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Boundary-Aware Video Depth Estimation for Far-Field Object Preservation">BibTeX</button></div>
                     <template>@inproceedings{li2026boundaryaware,
   author = {Xinyu Li and Cedric Caremel and Shuyue Feng and Yoshihiro Kawahara},
   title = {{Boundary-Aware Video Depth Estimation for Far-Field Object Preservation}},
@@ -113,8 +122,8 @@
               <li id="topostyle" data-year="2026" data-type="Preprint" data-order="5" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">arXiv 2026</span> <span class="format">Preprint</span></div>
-                    <h4 class="title"><a href="https://arxiv.org/abs/2604.21315" target="_blank" rel="noopener">TopoStyle: Supporting Iterative Design with Generative AI for 2.5D Topology Optimization</a></h4>
+                    <div class="periodical"><span class="venue">arXiv 2026</span> <span class="format" data-zh="预印本">Preprint</span></div>
+                    <h4 class="title"><a href="https://arxiv.org/abs/2604.21315" target="_blank" rel="noopener" data-zh="TopoStyle：用生成式 AI 支持 2.5D 拓扑优化中的迭代设计">TopoStyle: Supporting Iterative Design with Generative AI for 2.5D Topology Optimization</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Cedric Caremel, Yoshihiro Kawahara</p>
                     <div class="links"><a href="https://arxiv.org/abs/2604.21315" target="_blank" rel="noopener">arXiv</a> <a href="https://arxiv.org/pdf/2604.21315" target="_blank" rel="noopener">PDF</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for TopoStyle: Supporting Iterative Design with Generative AI for 2.5D Topology Optimization">BibTeX</button></div>
                     <template>@misc{feng2026topostyle,
@@ -133,10 +142,10 @@
               <li id="dental-anxiety" data-year="2025" data-type="Paper" data-order="7" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">IDC 2025</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3713043.3727055" target="_blank" rel="noopener">Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms</a></h4>
+                    <div class="periodical"><span class="venue">IDC 2025</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class C conference (7th edition)" data-zh-title="中国计算机学会推荐 C 类国际学术会议（第七版）">CCF-C</a> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3713043.3727055" target="_blank" rel="noopener" data-zh="通过候诊室中的实体交互系统引导儿童行为，缓解牙科就诊焦虑">Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms</a></h4>
                     <p class="author">Weijia Lin, Xueyan Cai, Shichao Huang, Haoye Dong, Jiayu Yao, Jiayi Ma, Fengyu Wang, <strong>Shuyue Feng</strong>, Kecheng Jin, Cheng Yao</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3713043.3727055" target="_blank" rel="noopener">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3713043.3727055" target="_blank" rel="noopener" data-zh="论文">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms">BibTeX</button></div>
                     <template>@inproceedings{lin2025dentalanxiety,
   author = {Weijia Lin and Xueyan Cai and Shichao Huang and Haoye Dong and Jiayu Yao and Jiayi Ma and Fengyu Wang and Shuyue Feng and Kecheng Jin and Cheng Yao},
   title = {{Exploring a Tangible Interaction System for Behavior Management to Alleviate Children’s Dental Anxiety in Waiting Rooms}},
@@ -153,10 +162,10 @@
               <li id="xstrings" data-year="2025" data-type="Paper" data-order="8" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI 2025</span> <span class="format">Paper</span><span class="award">Best Paper Honorable Mention</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3706598.3714282" target="_blank" rel="noopener">Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation</a></h4>
+                    <div class="periodical"><span class="venue">CHI 2025</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class A conference (7th edition)" data-zh-title="中国计算机学会推荐 A 类国际学术会议（第七版）">CCF-A</a> <span class="format" data-zh="会议论文">Paper</span><span class="award" data-zh="最佳论文荣誉提名">Best Paper Honorable Mention</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3706598.3714282" target="_blank" rel="noopener" data-zh="Xstrings：用于驱动、变形与操控的 3D 打印绳驱机构">Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation</a></h4>
                     <p class="author">Jiaji Li, <strong>Shuyue Feng</strong>, Maxine Perroni-Scharf, Yujia Liu, Emily Guan, Guanyun Wang, Stefanie Mueller</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3706598.3714282" target="_blank" rel="noopener">Paper</a> <a href="https://groups.csail.mit.edu/hcie/files/research-projects/xstrings/xstrings.pdf" target="_blank" rel="noopener">PDF</a> <a href="https://hcie.csail.mit.edu/research/xstrings/xstrings.html" target="_blank" rel="noopener">Project</a> <a href="https://www.youtube.com/watch?v=EMMsmuC-xFU" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3706598.3714282" target="_blank" rel="noopener" data-zh="论文">Paper</a> <a href="https://groups.csail.mit.edu/hcie/files/research-projects/xstrings/xstrings.pdf" target="_blank" rel="noopener">PDF</a> <a href="https://hcie.csail.mit.edu/research/xstrings/xstrings.html" target="_blank" rel="noopener" data-zh="项目">Project</a> <a href="https://www.youtube.com/watch?v=EMMsmuC-xFU" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation">BibTeX</button></div>
                     <template>@inproceedings{li2025xstrings,
   author = {Jiaji Li and Shuyue Feng and Maxine Perroni-Scharf and Yujia Liu and Emily Guan and Guanyun Wang and Stefanie Mueller},
   title = {{Xstrings: 3D Printing Cable-Driven Mechanism for Actuation, Deformation, and Manipulation}},
@@ -167,16 +176,16 @@
   url = {https://doi.org/10.1145/3706598.3714282}
 }</template>
                   </div>
-                  <a class="art art-xstrings" href="https://doi.org/10.1145/3706598.3714282" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/xstrings.webp" alt="A cable-driven 3D-printed structure bending into a curve." loading="lazy"></a>
+                  <a class="art art-xstrings" href="https://doi.org/10.1145/3706598.3714282" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/xstrings.webp" alt="A cable-driven 3D-printed structure bending into a curve." data-zh-alt="绳索驱动的 3D 打印结构弯成弧形。" loading="lazy"></a>
                 </article>
               </li>
               <li id="tactstyle" data-year="2025" data-type="Paper" data-order="9" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI 2025</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3706598.3713740" target="_blank" rel="noopener">TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication</a></h4>
+                    <div class="periodical"><span class="venue">CHI 2025</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class A conference (7th edition)" data-zh-title="中国计算机学会推荐 A 类国际学术会议（第七版）">CCF-A</a> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3706598.3713740" target="_blank" rel="noopener" data-zh="TactStyle：利用生成式 AI 为数字制造生成触觉纹理">TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication</a></h4>
                     <p class="author">Faraz Faruqi, Maxine Perroni-Scharf, Jaskaran Singh Walia, Yunyi Zhu, <strong>Shuyue Feng</strong>, Donald Degraen, Stefanie Mueller</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3706598.3713740" target="_blank" rel="noopener">Paper</a> <a href="https://groups.csail.mit.edu/hcie/files/research-projects/tactstyle/tactstyle.pdf" target="_blank" rel="noopener">PDF</a> <a href="https://hcie.csail.mit.edu/research/tactstyle/tactstyle.html" target="_blank" rel="noopener">Project</a> <a href="https://www.youtube.com/watch?v=vIMCwYZR7wY" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3706598.3713740" target="_blank" rel="noopener" data-zh="论文">Paper</a> <a href="https://groups.csail.mit.edu/hcie/files/research-projects/tactstyle/tactstyle.pdf" target="_blank" rel="noopener">PDF</a> <a href="https://hcie.csail.mit.edu/research/tactstyle/tactstyle.html" target="_blank" rel="noopener" data-zh="项目">Project</a> <a href="https://www.youtube.com/watch?v=vIMCwYZR7wY" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication">BibTeX</button></div>
                     <template>@inproceedings{faruqi2025tactstyle,
   author = {Faraz Faruqi and Maxine Perroni-Scharf and Jaskaran Singh Walia and Yunyi Zhu and Shuyue Feng and Donald Degraen and Stefanie Mueller},
   title = {{TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication}},
@@ -187,16 +196,16 @@
   url = {https://doi.org/10.1145/3706598.3713740}
 }</template>
                   </div>
-                  <a class="art art-tactstyle" href="https://doi.org/10.1145/3706598.3713740" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/tactstyle.webp" alt="An example of a 3D-printed vessel with a raised woven surface." loading="lazy"></a>
+                  <a class="art art-tactstyle" href="https://doi.org/10.1145/3706598.3713740" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/tactstyle.webp" alt="An example of a 3D-printed vessel with a raised woven surface." data-zh-alt="带有凸起编织纹理的 3D 打印容器。" loading="lazy"></a>
                 </article>
               </li>
               <li id="e-joint" data-year="2024" data-type="Paper" data-order="12" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">UIST 2024</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3654777.3676398" target="_blank" rel="noopener">E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints</a></h4>
+                    <div class="periodical"><span class="venue">UIST 2024</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class A conference (7th edition)" data-zh-title="中国计算机学会推荐 A 类国际学术会议（第七版）">CCF-A</a> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3654777.3676398" target="_blank" rel="noopener" data-zh="E-Joint：用带镀铜接头的 3D 打印导电部件组装大型交互物体">E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints</a></h4>
                     <p class="author">Xiaolong Li, Cheng Yao, Shang Shi, <strong>Shuyue Feng</strong>, Yujie Zhou, Haoye Dong, Shichao Huang, Xueyan Cai, Kecheng Jin, Fangtian Ying, Guanyun Wang</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3654777.3676398" target="_blank" rel="noopener">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3654777.3676398" target="_blank" rel="noopener" data-zh="论文">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints">BibTeX</button></div>
                     <template>@inproceedings{li2024ejoint,
   author = {Xiaolong Li and Cheng Yao and Shang Shi and Shuyue Feng and Yujie Zhou and Haoye Dong and Shichao Huang and Xueyan Cai and Kecheng Jin and Fangtian Ying and Guanyun Wang},
   title = {{E-Joint: Fabrication of Large-Scale Interactive Objects Assembled by 3D Printed Conductive Parts with Copper Plated Joints}},
@@ -213,10 +222,10 @@
               <li id="magnet-haptic" data-year="2024" data-type="Paper" data-order="13" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">HCI International 2024</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1007/978-3-031-60012-8_28" target="_blank" rel="noopener">Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices</a></h4>
+                    <div class="periodical"><span class="venue">HCI International 2024</span> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1007/978-3-031-60012-8_28" target="_blank" rel="noopener" data-zh="Magnet Haptic：利用磁铁和导电墨水自制 VR 交互设备">Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices</a></h4>
                     <p class="author">Cheng Yao, <strong>Shuyue Feng</strong>, Shichao Huang, Mengru Xue, Yuqi Hu, Haowen Ren, Fangtian Ying, Ran Wan</p>
-                    <div class="links"><a href="https://doi.org/10.1007/978-3-031-60012-8_28" target="_blank" rel="noopener">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1007/978-3-031-60012-8_28" target="_blank" rel="noopener" data-zh="论文">Paper</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices">BibTeX</button></div>
                     <template>@inproceedings{yao2024magnethaptic,
   author = {Cheng Yao and Shuyue Feng and Shichao Huang and Mengru Xue and Yuqi Hu and Haowen Ren and Fangtian Ying and Ran Wan},
   title = {{Magnet Haptic: Using Magnets and Conductive Ink to Self-fabricate Interactive VR Devices}},
@@ -232,10 +241,10 @@
               <li id="mechcircuit" data-year="2023" data-type="Paper" data-order="16" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI 2023</span> <span class="format">Paper</span><span class="award">Red Dot Design Award</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3544548.3581002" target="_blank" rel="noopener">MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets</a></h4>
+                    <div class="periodical"><span class="venue">CHI 2023</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class A conference (7th edition)" data-zh-title="中国计算机学会推荐 A 类国际学术会议（第七版）">CCF-A</a> <span class="format" data-zh="会议论文">Paper</span><span class="award" data-zh="红点设计奖">Red Dot Design Award</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3544548.3581002" target="_blank" rel="noopener" data-zh="MechCircuit：在激光切割物件中集成电子元件、机械结构与磁铁">MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Cheng Yao, Weijia Lin, Jiayu Yao, Chao Zhang, Zhongyu Jia, Lijuan Liu, Masulani Bokola, Hangyue Chen, Fangtian Ying, Guanyun Wang</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3544548.3581002" target="_blank" rel="noopener">Paper</a> <a href="https://ddw.nl/en/programme/archive/2023/mechcircuit" target="_blank" rel="noopener">Project</a> <a href="https://www.youtube.com/watch?v=HQpzv5z07Ro" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3544548.3581002" target="_blank" rel="noopener" data-zh="论文">Paper</a> <a href="https://ddw.nl/en/programme/archive/2023/mechcircuit" target="_blank" rel="noopener" data-zh="项目">Project</a> <a href="https://www.youtube.com/watch?v=HQpzv5z07Ro" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets">BibTeX</button></div>
                     <template>@inproceedings{feng2023mechcircuit,
   author = {Shuyue Feng and Cheng Yao and Weijia Lin and Jiayu Yao and Chao Zhang and Zhongyu Jia and Lijuan Liu and Masulani Bokola and Hangyue Chen and Fangtian Ying and Guanyun Wang},
   title = {{MechCircuit: Augmenting Laser-Cut Objects with Integrated Electronics, Mechanical Structures and Magnets}},
@@ -246,16 +255,16 @@
   url = {https://doi.org/10.1145/3544548.3581002}
 }</template>
                   </div>
-                  <a class="art art-mechcircuit" href="https://doi.org/10.1145/3544548.3581002" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/mechcircuit.webp" alt="A hand playing a laser-cut electronic instrument with magnetic switches." loading="lazy"></a>
+                  <a class="art art-mechcircuit" href="https://doi.org/10.1145/3544548.3581002" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/mechcircuit.webp" alt="A hand playing a laser-cut electronic instrument with magnetic switches." data-zh-alt="一只手正在演奏带有磁性开关的激光切割电子乐器。" loading="lazy"></a>
                 </article>
               </li>
               <li id="mathkingdom" data-year="2023" data-type="Paper" data-order="17" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI 2023</span> <span class="format">Paper</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3544548.3581043" target="_blank" rel="noopener">MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game</a></h4>
+                    <div class="periodical"><span class="venue">CHI 2023</span> <a class="ccf" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener" title="China Computer Federation · Class A conference (7th edition)" data-zh-title="中国计算机学会推荐 A 类国际学术会议（第七版）">CCF-A</a> <span class="format" data-zh="会议论文">Paper</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3544548.3581043" target="_blank" rel="noopener" data-zh="MathKingdom：通过语音引导的家庭游戏帮助儿童学习数学语言">MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game</a></h4>
                     <p class="author">Wenjie Xu, Jiayi Ma, Jiayu Yao, Weijia Lin, Chao Zhang, Xuanhe Xia, Nan Zhuang, Shitong Weng, Xiaoqian Xie, <strong>Shuyue Feng</strong>, Fangtian Ying, Preben Hansen, Cheng Yao</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3544548.3581043" target="_blank" rel="noopener">Paper</a> <a href="https://www.youtube.com/watch?v=AQHtWsgl5cg" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3544548.3581043" target="_blank" rel="noopener" data-zh="论文">Paper</a> <a href="https://www.youtube.com/watch?v=AQHtWsgl5cg" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game">BibTeX</button></div>
                     <template>@inproceedings{xu2023mathkingdom,
   author = {Wenjie Xu and Jiayi Ma and Jiayu Yao and Weijia Lin and Chao Zhang and Xuanhe Xia and Nan Zhuang and Shitong Weng and Xiaoqian Xie and Shuyue Feng and Fangtian Ying and Preben Hansen and Cheng Yao},
   title = {{MathKingdom: Teaching Children Mathematical Language Through Speaking at Home via a Voice-Guided Game}},
@@ -273,17 +282,17 @@
           </section>
           <section id="other-publications" class="publication-group" aria-labelledby="other-publications-label">
             <div class="group-heading">
-              <h3 id="other-publications-label">Posters, Workshops &amp; Demos <span class="group-total">8</span></h3>
-              <a class="jump" href="#research-papers">Papers <span aria-hidden="true">↑</span></a>
+              <h3 id="other-publications-label"><span data-zh="海报、研讨会与演示">Posters, Workshops &amp; Demos</span> <span class="group-total">8</span></h3>
+              <a class="jump" href="#research-papers"><span data-zh="论文">Papers</span> <span aria-hidden="true">↑</span></a>
             </div>
             <ol class="bibliography">
               <li id="segrender" data-year="2026" data-type="Poster" data-order="0" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">SIGGRAPH Asia 2026</span> <span class="format">Poster</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3829333.3847878" target="_blank" rel="noopener">SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation</a></h4>
+                    <div class="periodical"><span class="venue">SIGGRAPH Asia 2026</span> <span class="format" data-zh="海报">Poster</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3829333.3847878" target="_blank" rel="noopener" data-zh="SegRender：通过交互式分割精准控制扩散模型对产品部件与材质的局部重绘">SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Yufan Zhang, Xinyu Li, Cedric Caremel, Yoshihiro Kawahara</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3829333.3847878" target="_blank" rel="noopener">DOI</a> <a href="https://sa2026.conference-schedule.org/?post_type=page&amp;p=15&amp;id=pos_149&amp;sess=sess170" target="_blank" rel="noopener">Conference</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3829333.3847878" target="_blank" rel="noopener">DOI</a> <a href="https://sa2026.conference-schedule.org/?post_type=page&amp;p=15&amp;id=pos_149&amp;sess=sess170" target="_blank" rel="noopener" data-zh="会议">Conference</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation">BibTeX</button></div>
                     <template>@inproceedings{feng2026segrender,
   author = {Shuyue Feng and Yufan Zhang and Xinyu Li and Cedric Caremel and Yoshihiro Kawahara},
   title = {{SegRender: Precise Control of Product Component and Material Inpainting in Diffusion Models via Interactive Segmentation}},
@@ -294,14 +303,14 @@
   url = {https://doi.org/10.1145/3829333.3847878}
 }</template>
                   </div>
-                  <a class="art art-segrender" href="https://doi.org/10.1145/3829333.3847878" tabindex="-1" target="_blank" rel="noopener"><span><img class="teaser" src="./assets/img/segrender.webp" alt="Two stages of a material edit on the same armchair." loading="lazy"></span><span><img class="teaser" src="./assets/img/segrender.webp" alt="" loading="lazy"></span></a>
+                  <a class="art art-segrender" href="https://doi.org/10.1145/3829333.3847878" tabindex="-1" target="_blank" rel="noopener"><span><img class="teaser" src="./assets/img/segrender.webp" alt="Two stages of a material edit on the same armchair." data-zh-alt="同一把扶手椅在材质编辑过程中的两个阶段。" loading="lazy"></span><span><img class="teaser" src="./assets/img/segrender.webp" alt="" loading="lazy"></span></a>
                 </article>
               </li>
               <li id="anchoring" data-year="2026" data-type="Workshop" data-order="1" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">NeurIPS · VLM4RWD 2026</span> <span class="format">Workshop</span></div>
-                    <h4 class="title"><a href="https://openreview.net/forum?id=ikuI3BEFYW" target="_blank" rel="noopener">Linguistic and Orientation Anchoring: Diagnosing VLM Failures in Fine-Grained Visual Matching</a></h4>
+                    <div class="periodical"><span class="venue">NeurIPS · VLM4RWD 2026</span> <span class="format" data-zh="研讨会">Workshop</span></div>
+                    <h4 class="title"><a href="https://openreview.net/forum?id=ikuI3BEFYW" target="_blank" rel="noopener" data-zh="语言与朝向锚定效应：探究视觉语言模型在细粒度视觉匹配中的失误">Linguistic and Orientation Anchoring: Diagnosing VLM Failures in Fine-Grained Visual Matching</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Cedric Caremel, Shintaro Shiba, Yoshihiro Kawahara</p>
                     <div class="links"><a href="https://openreview.net/forum?id=ikuI3BEFYW" target="_blank" rel="noopener">OpenReview</a> <a href="https://arxiv.org/pdf/2612.16273" target="_blank" rel="noopener">PDF</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Linguistic and Orientation Anchoring: Diagnosing VLM Failures in Fine-Grained Visual Matching">BibTeX</button></div>
                     <template>@inproceedings{feng2026anchoring,
@@ -312,16 +321,16 @@
   url = {https://openreview.net/forum?id=ikuI3BEFYW}
 }</template>
                   </div>
-                  <a class="art art-anchoring" href="https://openreview.net/forum?id=ikuI3BEFYW" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/anchoring.svg" alt="An illustration of a visual matching task with a reference shape and four rotated or reflected alternatives." loading="lazy"></a>
+                  <a class="art art-anchoring" href="https://openreview.net/forum?id=ikuI3BEFYW" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/anchoring.svg" alt="An illustration of a visual matching task with a reference shape and four rotated or reflected alternatives." data-zh-alt="视觉匹配任务示意图，包含一个参考图形和四个经过旋转或镜像的备选图形。" loading="lazy"></a>
                 </article>
               </li>
               <li id="sfb-depth" data-year="2026" data-type="Poster" data-order="2" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">SIGGRAPH Asia 2026</span> <span class="format">Poster</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3829333.3847882" target="_blank" rel="noopener">SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation</a></h4>
+                    <div class="periodical"><span class="venue">SIGGRAPH Asia 2026</span> <span class="format" data-zh="海报">Poster</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3829333.3847882" target="_blank" rel="noopener" data-zh="SFB-Depth 演示：评估并减少视频深度估计中远景物体被误作背景的现象">SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation</a></h4>
                     <p class="author">Xinyu Li, Cedric Caremel, <strong>Shuyue Feng</strong>, Yoshihiro Kawahara</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3829333.3847882" target="_blank" rel="noopener">DOI</a> <a href="https://sa2026.conference-schedule.org/?post_type=page&amp;p=15&amp;id=pos_166&amp;sess=sess170" target="_blank" rel="noopener">Conference</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3829333.3847882" target="_blank" rel="noopener">DOI</a> <a href="https://sa2026.conference-schedule.org/?post_type=page&amp;p=15&amp;id=pos_166&amp;sess=sess170" target="_blank" rel="noopener" data-zh="会议">Conference</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation">BibTeX</button></div>
                     <template>@inproceedings{li2026sfbdepth,
   author = {Xinyu Li and Cedric Caremel and Shuyue Feng and Yoshihiro Kawahara},
   title = {{SFB-Depth Demo: Measuring and Reducing Far-Field Background Absorption in Video Depth Estimation}},
@@ -338,8 +347,8 @@
               <li id="sketch2topo" data-year="2026" data-type="Poster" data-order="6" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI EA 2026</span> <span class="format">Poster</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3772363.3798434" target="_blank" rel="noopener">Sketch2Topo: Diffusion-Model-Based Topology Optimization Using Hand-Drawn Inputs as Condition Constraints</a></h4>
+                    <div class="periodical"><span class="venue">CHI EA 2026</span> <span class="format" data-zh="海报">Poster</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3772363.3798434" target="_blank" rel="noopener" data-zh="Sketch2Topo：以手绘草图为条件约束的扩散模型拓扑优化方法">Sketch2Topo: Diffusion-Model-Based Topology Optimization Using Hand-Drawn Inputs as Condition Constraints</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Cedric Caremel, Yoshihiro Kawahara</p>
                     <div class="links"><a href="https://doi.org/10.1145/3772363.3798434" target="_blank" rel="noopener">DOI</a> <a href="https://arxiv.org/pdf/2603.18960" target="_blank" rel="noopener">PDF</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Sketch2Topo: Diffusion-Model-Based Topology Optimization Using Hand-Drawn Inputs as Condition Constraints">BibTeX</button></div>
                     <template>@inproceedings{feng2026sketch2topo,
@@ -352,14 +361,14 @@
   url = {https://doi.org/10.1145/3772363.3798434}
 }</template>
                   </div>
-                  <a class="art art-sketch2topo" href="https://doi.org/10.1145/3772363.3798434" tabindex="-1" target="_blank" rel="noopener"><span><img class="teaser" src="./assets/img/sketch2topo.webp" alt="A sketched seat constraint and the resulting chair with optimized supports." loading="lazy"></span><span><img class="teaser" src="./assets/img/sketch2topo.webp" alt="" loading="lazy"></span></a>
+                  <a class="art art-sketch2topo" href="https://doi.org/10.1145/3772363.3798434" tabindex="-1" target="_blank" rel="noopener"><span><img class="teaser" src="./assets/img/sketch2topo.webp" alt="A sketched seat constraint and the resulting chair with optimized supports." data-zh-alt="左侧是手绘座椅的约束条件，右侧是支撑结构优化后的椅子。" loading="lazy"></span><span><img class="teaser" src="./assets/img/sketch2topo.webp" alt="" loading="lazy"></span></a>
                 </article>
               </li>
               <li id="xstrings-demo" data-year="2025" data-type="Demo" data-order="10" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI EA 2025</span> <span class="format">Demo</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3706599.3721277" target="_blank" rel="noopener">Demonstrating Xstrings: 3D Printing Cable-driven Mechanism for Actuation, Deformation, and Manipulation</a></h4>
+                    <div class="periodical"><span class="venue">CHI EA 2025</span> <span class="format" data-zh="演示">Demo</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3706599.3721277" target="_blank" rel="noopener" data-zh="Xstrings 演示：用于驱动、变形与操控的 3D 打印绳驱机构">Demonstrating Xstrings: 3D Printing Cable-driven Mechanism for Actuation, Deformation, and Manipulation</a></h4>
                     <p class="author">Jiaji Li, <strong>Shuyue Feng</strong>, Maxine Perroni-Scharf, Yujia Liu, Emily Guan, Stefanie Mueller</p>
                     <div class="links"><a href="https://doi.org/10.1145/3706599.3721277" target="_blank" rel="noopener">DOI</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Demonstrating Xstrings: 3D Printing Cable-driven Mechanism for Actuation, Deformation, and Manipulation">BibTeX</button></div>
                     <template>@inproceedings{li2025xstringsdemo,
@@ -378,8 +387,8 @@
               <li id="tactstyle-demo" data-year="2025" data-type="Demo" data-order="11" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI EA 2025</span> <span class="format">Demo</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3706599.3721278" target="_blank" rel="noopener">Demonstration of TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication</a></h4>
+                    <div class="periodical"><span class="venue">CHI EA 2025</span> <span class="format" data-zh="演示">Demo</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3706599.3721278" target="_blank" rel="noopener" data-zh="TactStyle 演示：利用生成式 AI 为数字制造生成触觉纹理">Demonstration of TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication</a></h4>
                     <p class="author">Faraz Faruqi, Maxine Perroni-Scharf, Jaskaran Singh Walia, Yunyi Zhu, <strong>Shuyue Feng</strong>, Donald Degraen, Stefanie Mueller</p>
                     <div class="links"><a href="https://doi.org/10.1145/3706599.3721278" target="_blank" rel="noopener">DOI</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Demonstration of TactStyle: Generating Tactile Textures with Generative AI for Digital Fabrication">BibTeX</button></div>
                     <template>@inproceedings{faruqi2025tactstyledemo,
@@ -398,10 +407,10 @@
               <li id="origami" data-year="2024" data-type="Poster" data-order="14" class="selected">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI EA 2024</span> <span class="format">Poster</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3613905.3651022" target="_blank" rel="noopener">Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami</a></h4>
+                    <div class="periodical"><span class="venue">CHI EA 2024</span> <span class="format" data-zh="海报">Poster</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3613905.3651022" target="_blank" rel="noopener" data-zh="利用 4D 打印折纸快速制作触觉与电信号输入界面">Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami</a></h4>
                     <p class="author"><strong>Shuyue Feng</strong>, Tung D. Ta, Shichao Huang, Xiaolong Li, Kazuki Koyama, Guanyun Wang, Cheng Yao, Yoshihiro Kawahara, Koya Narumi</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3613905.3651022" target="_blank" rel="noopener">DOI</a> <a href="https://www.youtube.com/watch?v=e8hApf5uLuw" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3613905.3651022" target="_blank" rel="noopener">DOI</a> <a href="https://www.youtube.com/watch?v=e8hApf5uLuw" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami">BibTeX</button></div>
                     <template>@inproceedings{feng2024origami,
   author = {Shuyue Feng and Tung D. Ta and Shichao Huang and Xiaolong Li and Kazuki Koyama and Guanyun Wang and Cheng Yao and Yoshihiro Kawahara and Koya Narumi},
   title = {{Rapid Fabrication of Haptic and Electric Input Interfaces using 4D Printed Origami}},
@@ -412,16 +421,16 @@
   url = {https://doi.org/10.1145/3613905.3651022}
 }</template>
                   </div>
-                  <a class="art art-origami" href="https://doi.org/10.1145/3613905.3651022" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/origami.webp" alt="Folded input devices made from transparent printed sheets." loading="lazy"></a>
+                  <a class="art art-origami" href="https://doi.org/10.1145/3613905.3651022" tabindex="-1" target="_blank" rel="noopener"><img class="teaser" src="./assets/img/origami.webp" alt="Folded input devices made from transparent printed sheets." data-zh-alt="用透明打印薄片折叠而成的输入设备。" loading="lazy"></a>
                 </article>
               </li>
               <li id="intercircuit" data-year="2024" data-type="Poster" data-order="15" class="additional">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">CHI EA 2024</span> <span class="format">Poster</span></div>
-                    <h4 class="title"><a href="https://doi.org/10.1145/3613905.3651098" target="_blank" rel="noopener">Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits</a></h4>
+                    <div class="periodical"><span class="venue">CHI EA 2024</span> <span class="format" data-zh="海报">Poster</span></div>
+                    <h4 class="title"><a href="https://doi.org/10.1145/3613905.3651098" target="_blank" rel="noopener" data-zh="Intercircuit：利用腔体电镀快速制造复杂的高性能三维电路">Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits</a></h4>
                     <p class="author">Xiaolong Li, Cheng Yao, Yujie Zhou, <strong>Shuyue Feng</strong>, Zhengke Li, Yiming Cheng, Shichao Huang, Haoye Dong, Mengru Xue, Guanyun Wang</p>
-                    <div class="links"><a href="https://doi.org/10.1145/3613905.3651098" target="_blank" rel="noopener">DOI</a> <a href="https://www.youtube.com/watch?v=Kvg6YXdGa3Q" target="_blank" rel="noopener">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits">BibTeX</button></div>
+                    <div class="links"><a href="https://doi.org/10.1145/3613905.3651098" target="_blank" rel="noopener">DOI</a> <a href="https://www.youtube.com/watch?v=Kvg6YXdGa3Q" target="_blank" rel="noopener" data-zh="视频">Video</a> <button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits">BibTeX</button></div>
                     <template>@inproceedings{li2024intercircuit,
   author = {Xiaolong Li and Cheng Yao and Yujie Zhou and Shuyue Feng and Zhengke Li and Yiming Cheng and Shichao Huang and Haoye Dong and Mengru Xue and Guanyun Wang},
   title = {{Intercircuit: Electroplating with Cavities for Fast Fabrication of Complex and High-Performance 3D Circuits}},
@@ -440,46 +449,46 @@
           <!-- end publications -->
         </div>
         <div class="pub-footer">
-          <button id="view-all" class="js-only" type="button">View all <span class="count">18</span> publications <span aria-hidden="true">→</span></button>
-          <a download href="./publications.bib" class="download">Download BibTeX <span aria-hidden="true">↓</span></a>
+          <button id="view-all" class="js-only" type="button"><span data-zh="查看全部">View all</span> <span class="count">18</span> <span data-zh="项成果">publications</span> <span aria-hidden="true">→</span></button>
+          <a download href="./publications.bib" class="download"><span data-zh="下载 BibTeX">Download BibTeX</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="background" id="background" aria-label="Background">
+    <section class="background" id="background" aria-label="Background" data-zh-aria-label="教育背景、荣誉与展览">
       <div>
-        <h2 id="education">Education</h2>
+        <h2 id="education" data-zh="教育背景">Education</h2>
         <dl>
-          <div><dt>Present</dt><dd><strong>The University of Tokyo</strong>PhD student in Electrical Engineering and Information Systems</dd></div>
-          <div><dt>2024</dt><dd><strong>Zhejiang University</strong>M.E. in Mechanical Engineering</dd></div>
-          <div><dt>2021</dt><dd><strong>Zhejiang University of Technology</strong>B.E. in Industrial Design</dd></div>
+          <div><dt data-zh="在读">Present</dt><dd><strong data-zh="东京大学">The University of Tokyo</strong><span data-zh="电气工程与信息系统博士研究生">PhD student in Electrical Engineering and Information Systems</span></dd></div>
+          <div><dt>2024</dt><dd><strong data-zh="浙江大学">Zhejiang University</strong><span data-zh="机械工程硕士">M.E. in Mechanical Engineering</span></dd></div>
+          <div><dt>2021</dt><dd><strong data-zh="浙江工业大学">Zhejiang University of Technology</strong><span data-zh="工业设计学士">B.E. in Industrial Design</span></dd></div>
         </dl>
       </div>
       <div>
-        <h2 id="honors">Honors &amp; exhibitions</h2>
+        <h2 id="honors" data-zh="荣誉与展览">Honors &amp; exhibitions</h2>
         <dl>
-          <div><dt>2025</dt><dd><a href="https://programs.sigchi.org/chi/2025/awards/honorable-mentions" target="_blank" rel="noopener">Best Paper Honorable Mention ↗</a>ACM CHI · Xstrings</dd></div>
-          <div><dt>2023</dt><dd><a href="https://www.jamesdysonaward.org/2023/project/mechcircuit/" target="_blank" rel="noopener">James Dyson Award ↗</a>National Runner-up (Mainland China) · MechCircuit</dd></div>
-          <div><dt>2023</dt><dd><a href="https://www.red-dot.org/project/mechcircuit-65909" target="_blank" rel="noopener">Red Dot Design Award ↗</a>Design Concept · MechCircuit</dd></div>
-          <div><dt>2023</dt><dd><a href="https://competition.adesignaward.com/design.php?ID=148666" target="_blank" rel="noopener">Silver A’ Design Award ↗</a>Product Engineering and Technical Design · MechCircuit</dd></div>
-          <div><dt>2023</dt><dd><a href="https://ddw.nl/en/programme/archive/2023/mechcircuit" target="_blank" rel="noopener">Dutch Design Week ↗</a>Exhibition · MechCircuit</dd></div>
-          <div><dt>2022</dt><dd><a href="https://prototypesforhumanity.com/prototypes/i-see" target="_blank" rel="noopener">Dubai Design Week ↗</a>Global Grad Show · I See</dd></div>
+          <div><dt>2025</dt><dd><a href="https://programs.sigchi.org/chi/2025/awards/honorable-mentions" target="_blank" rel="noopener" data-zh="最佳论文荣誉提名 ↗">Best Paper Honorable Mention ↗</a>ACM CHI · Xstrings</dd></div>
+          <div><dt>2023</dt><dd><a href="https://www.jamesdysonaward.org/2023/project/mechcircuit/" target="_blank" rel="noopener" data-zh="戴森设计奖 ↗">James Dyson Award ↗</a><span data-zh="中国大陆赛区亚军 · MechCircuit">National Runner-up (Mainland China) · MechCircuit</span></dd></div>
+          <div><dt>2023</dt><dd><a href="https://www.red-dot.org/project/mechcircuit-65909" target="_blank" rel="noopener" data-zh="红点设计奖 ↗">Red Dot Design Award ↗</a><span data-zh="设计概念奖 · MechCircuit">Design Concept · MechCircuit</span></dd></div>
+          <div><dt>2023</dt><dd><a href="https://competition.adesignaward.com/design.php?ID=148666" target="_blank" rel="noopener" data-zh="A’ 设计奖银奖 ↗">Silver A’ Design Award ↗</a><span data-zh="产品工程与技术设计 · MechCircuit">Product Engineering and Technical Design · MechCircuit</span></dd></div>
+          <div><dt>2023</dt><dd><a href="https://ddw.nl/en/programme/archive/2023/mechcircuit" target="_blank" rel="noopener" data-zh="荷兰设计周 ↗">Dutch Design Week ↗</a><span data-zh="参展作品 · MechCircuit">Exhibition · MechCircuit</span></dd></div>
+          <div><dt>2022</dt><dd><a href="https://prototypesforhumanity.com/prototypes/i-see" target="_blank" rel="noopener" data-zh="迪拜设计周 ↗">Dubai Design Week ↗</a><span data-zh="全球毕业设计展 · I See">Global Grad Show · I See</span></dd></div>
         </dl>
       </div>
     </section>
   </main>
 
   <footer class="wrapper">
-    <span>© 2026 Shuyue Feng</span>
+    <span data-zh="© 2026 冯书阅">© 2026 Shuyue Feng</span>
     <a href="mailto:shuyuefeng@akg.t.u-tokyo.ac.jp">shuyuefeng@akg.t.u-tokyo.ac.jp</a>
-    <a class="back" href="#top">Back to top ↑</a>
+    <a class="back" href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
   </footer>
   <dialog aria-labelledby="cite-heading" id="citation">
-    <div class="dialog-head"><h2 id="cite-heading">BibTeX</h2><button class="icon-button" autofocus type="button" aria-label="Close citation" id="close-dialog"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div class="dialog-head"><h2 id="cite-heading">BibTeX</h2><button class="icon-button" autofocus type="button" aria-label="Close citation" data-zh-aria-label="关闭引用窗口" id="close-dialog"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
     <pre tabindex="0" id="bib-entry"></pre>
     <div class="dialog-actions">
-      <button type="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copy BibTeX</span></button>
-      <a id="save" download="citation.bib">Download .bib</a>
+      <button type="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-zh="复制 BibTeX">Copy BibTeX</span></button>
+      <a id="save" download="citation.bib" data-zh="下载 .bib">Download .bib</a>
       <span id="copy-status" role="status"></span>
     </div>
   </dialog>

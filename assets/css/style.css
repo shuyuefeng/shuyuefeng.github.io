@@ -56,6 +56,17 @@ h1 span {
 }
 h2 { font-size: clamp(1.8rem,2.65vw,2.22rem); line-height: 1.1; letter-spacing: -.042em }
 h3 { font-size: 1.75rem; line-height: 1.18; letter-spacing: -.032em }
+:root:lang(zh) {
+  --serif: "Newsreader", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+}
+html:lang(zh) body {
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: 0;
+}
+html:lang(zh) h1 { font-size: clamp(2.9rem,4.25vw,3.65rem); letter-spacing: .055em; line-height: 1.2 }
+html:lang(zh) h1 span { font-family: var(--serif); font-size: .43em; line-height: 1.15; vertical-align: .1em; letter-spacing: -.018em }
+html:lang(zh) h2 { font-size: clamp(1.55rem,2.2vw,1.87rem); letter-spacing: .03em; line-height: 1.25 }
+html:lang(zh) h3 { font-size: 1.4rem; letter-spacing: .02em; line-height: 1.35 }
 img { display: block; max-width: 100% }
 button,input,select { font: inherit; color: inherit; letter-spacing: inherit }
 button { border: 0; background: none; padding: 0; cursor: pointer }
@@ -85,7 +96,15 @@ header { padding: clamp(58px,6.6vw,98px) 0 var(--space); align-items: center }
 .profiles a:hover { text-decoration-color: currentColor }
 .intro { min-width: 0 }
 .name-row { display: flex; align-items: center; justify-content: space-between; margin: 0 0 18px }
-#theme { flex-shrink: 0; margin: -7px -8px 0 0 }
+.preferences { display: flex; align-items: center; flex: none; gap: 6px; margin: -7px -8px 0 10px }
+#language {
+  min-width: 42px; min-height: 36px; color: var(--body);
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 520; font-size: .845rem; line-height: 1.3; letter-spacing: .04em;
+}
+#language:hover { color: var(--accent) }
+#language::after { content: ""; display: block; width: 24px; height: 1px; margin: 3px auto -4px; background: var(--rule) }
+#language:hover::after { background: currentColor }
 #theme .ico { width: 19px; height: 19px }
 :root[data-theme="dark"] #theme .ico { transform: rotate(180deg) }
 .intro p {
@@ -93,6 +112,8 @@ header { padding: clamp(58px,6.6vw,98px) 0 var(--space); align-items: center }
   line-height: 1.67; letter-spacing: -.018em; text-wrap: pretty;
 }
 .intro p+p { margin-top: 15px }
+html:lang(zh) .intro p { letter-spacing: .012em; line-height: 1.85 }
+html:lang(zh) .background dd a, html:lang(zh) .background dd strong { letter-spacing: .012em }
 .intro p a { white-space: nowrap; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule) }
 .intro p a:hover { color: var(--accent); text-decoration-color: currentColor }
 .intro .university { display: inline-block; max-width: 100% }
@@ -138,10 +159,15 @@ footer a { width: fit-content }
   }
   .identity,.intro { display: contents }
   .portrait { grid-area: 1 / 1; align-self: center; width: 100% }
-  .name-row { grid-area: 1 / 2; margin: 0; align-items: flex-start }
+  .name-row { grid-area: 1 / 2; margin: 0; align-items: flex-start; position: relative }
   h1 { font-size: clamp(2.12rem,8.95vw,3.25rem); letter-spacing: -.043em; line-height: 1.11 }
   h1 span { display: block; font-size: 1rem; letter-spacing: .14em; margin: .55em 0 0 .08em }
-  #theme { margin: -4px -9px 0 0; width: 32px; height: 32px }
+  html:lang(zh) h1 { font-size: clamp(2rem,8vw,3rem) }
+  html:lang(zh) h1 span { font-size: 1.09rem; margin-top: .54rem }
+  html:lang(zh) h2 { font-size: 1.58rem }
+  html:lang(zh) h3 { font-size: 1.2rem }
+  .preferences { position: absolute; bottom: -7px; right: -7px; gap: 3px; margin: 0 }
+  #theme { width: 32px; height: 36px }
   #theme .ico { width: 17px; height: 17px }
   .intro p { grid-column: 1/-1; font-size: 1rem; line-height: 1.65 }
   .intro p:first-of-type { margin-top: 25px }
@@ -161,6 +187,9 @@ footer a { width: fit-content }
   header.spread { column-gap: 14px; grid-template-columns: 21vw minmax(0,1fr) }
   h1 { font-size: 1.86rem }
   h1 span { font-size: .9rem; margin-top: .3rem }
+  html:lang(zh) h1 { font-size: 1.85rem }
+  html:lang(zh) h1 span { font-size: 1rem }
+  html:lang(zh) h2 { font-size: 1.4rem }
   .profiles { gap: 19px }
   .intro p { font-size: .96rem }
   h2 { font-size: 1.7rem }

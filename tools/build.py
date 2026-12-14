@@ -7,6 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'tools/publications.json'
 PAGE = ROOT / 'index.html'
 
+# CCF 7th edition (2026), Human-Computer Interaction and Pervasive Computing.
+# Only full conference papers are eligible. Match the exact venue, never a prefix.
+CCF_LIST = 'https://www.ccf.org.cn/Academic_Evaluation/By_category/'
+CCF_CONFERENCES = {'CHI': 'A', 'UIST': 'A', 'IDC': 'C'}
+FORMATS_ZH = {
+    'Journal': '期刊论文', 'Paper': '会议论文', 'Preprint': '预印本',
+    'Poster': '海报', 'Workshop': '研讨会', 'Demo': '演示',
+}
+LINKS_ZH = {
+    'Paper': '论文', 'Program': '会议日程', 'Conference': '会议',
+    'Project': '项目', 'Video': '视频',
+}
+
 
 def bibtex(p):
     kind = {'Preprint': 'misc', 'Journal': 'article'}.get(p['type'], 'inproceedings')
@@ -31,26 +44,35 @@ def row(p, order):
     if p.get('image'):
         path = 'assets/img/' + p['image']
         assert (ROOT / path).is_file()
-        img = f'<img class="teaser" src="./{path}" alt="{escape(p["alt"])}" loading="lazy">'
+        img = (f'<img class="teaser" src="./{path}" alt="{escape(p["alt"])}" '
+               f'data-zh-alt="{escape(p["alt_zh"])}" loading="lazy">')
         if pid in ('segrender','sketch2topo'):
             img = f'<span>{img}</span><span><img class="teaser" src="./{path}" alt="" loading="lazy"></span>'
         photo = f'<a class="art art-{pid}" href="{url}" tabindex="-1" target="_blank" rel="noopener">{img}</a>'
-    award = f'<span class="award">{escape(p["award"])}</span>' if p.get('award') else ''
+    award = (f'<span class="award" data-zh="{escape(p["award_zh"])}">{escape(p["award"])}</span>'
+             if p.get('award') else '')
     kind = p['type']
     venue = escape(p['venue'])
+    badge = ''
+    if kind == 'Paper' and venue in CCF_CONFERENCES:
+        rank = CCF_CONFERENCES[venue]
+        badge = (f' <a class="ccf" href="{CCF_LIST}" target="_blank" rel="noopener" '
+                 f'title="China Computer Federation · Class {rank} conference (7th edition)" '
+                 f'data-zh-title="中国计算机学会推荐 {rank} 类国际学术会议（第七版）">CCF-{rank}</a>')
     label = {'anchoring': 'OpenReview', 'boundary-aware': 'Program'}.get(pid)
     if not label:
         label = 'arXiv' if kind == 'Preprint' else ('Paper' if kind in ('Paper', 'Journal') else 'DOI')
     links = []
     for name, text in [('url',label), ('pdf','PDF'), ('event','Conference'), ('project','Project'), ('video','Video')]:
         if p.get(name):
-            links.append(f'<a href="{escape(p[name])}" target="_blank" rel="noopener">{text}</a>')
+            zh = f' data-zh="{LINKS_ZH[text]}"' if text in LINKS_ZH else ''
+            links.append(f'<a href="{escape(p[name])}" target="_blank" rel="noopener"{zh}>{text}</a>')
     links.append(f'<button type="button" class="cite js-only" aria-haspopup="dialog" aria-label="BibTeX for {title}">BibTeX</button>')
     return f'''              <li id="{pid}" data-year="{p['year']}" data-type="{kind}" data-order="{order}" class="{'selected' if photo else 'additional'}">
                 <article class="pub-row">
                   <div class="pub-copy">
-                    <div class="periodical"><span class="venue">{venue} {p['year']}</span> <span class="format">{kind}</span>{award}</div>
-                    <h4 class="title"><a href="{url}" target="_blank" rel="noopener">{title}</a></h4>
+                    <div class="periodical"><span class="venue">{venue} {p['year']}</span>{badge} <span class="format" data-zh="{FORMATS_ZH[kind]}">{kind}</span>{award}</div>
+                    <h4 class="title"><a href="{url}" target="_blank" rel="noopener" data-zh="{escape(p['title_zh'])}">{title}</a></h4>
                     <p class="author">{authors}</p>
                     <div class="links">{' '.join(links)}</div>
                     <template>{escape(bibtex(p))}</template>
@@ -61,15 +83,15 @@ def row(p, order):
 
 
 GROUPS = [
-    ('research-papers', 'Papers', {'Journal', 'Paper', 'Preprint'}),
-    ('other-publications', 'Posters, Workshops &amp; Demos', {'Poster','Workshop','Demo'}),
+    ('research-papers', 'Papers', '论文', {'Journal', 'Paper', 'Preprint'}),
+    ('other-publications', 'Posters, Workshops &amp; Demos', '海报、研讨会与演示', {'Poster','Workshop','Demo'}),
 ]
 
 
 def grouped(papers):
     """Emit the two full lists in static HTML. JS moves featured entries into Selected."""
     groups, seen = [], set()
-    for group_id, title, types in GROUPS:
+    for group_id, title, title_zh, types in GROUPS:
         entries = [(index,p) for index,p in enumerate(papers) if p['type'] in types]
         entries.sort(key=lambda pair: (-pair[1]['year'], pair[1]['type']=='Preprint'))
         if not entries:
@@ -78,13 +100,13 @@ def grouped(papers):
             assert index not in seen
             seen.add(index)
         body = '\n'.join(row(p, index) for index, p in entries)
-        if group_id == 'research-papers':
-            link = '<a class="jump" href="#other-publications">Posters, Workshops &amp; Demos <span aria-hidden="true">↓</span></a>'
-        else:
-            link = '<a class="jump" href="#research-papers">Papers <span aria-hidden="true">↑</span></a>'
+        first = group_id == 'research-papers'
+        target, label, label_zh, _ = GROUPS[1 if first else 0]
+        link = (f'<a class="jump" href="#{target}"><span data-zh="{label_zh}">{label}</span> '
+                f'<span aria-hidden="true">{"↓" if first else "↑"}</span></a>')
         groups.append(f'''          <section id="{group_id}" class="publication-group" aria-labelledby="{group_id}-label">
             <div class="group-heading">
-              <h3 id="{group_id}-label">{title} <span class="group-total">{len(entries)}</span></h3>
+              <h3 id="{group_id}-label"><span data-zh="{title_zh}">{title}</span> <span class="group-total">{len(entries)}</span></h3>
               {link}
             </div>
             <ol class="bibliography">
