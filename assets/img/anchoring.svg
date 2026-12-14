@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 248" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="14" height="14"><circle cx="7" cy="7" r="1" fill="#a09a8d" opacity=".32"/></pattern>
+  <path id="shape" d="M-46 11C-62-12-22-50-6-27S33 35-13 38S-47-29-14-43S47 18 25 35S-31 40-35 23S18-48 40-30S23 35-6 14S-36-6-11-6S32 37 48 5S18-13 7-2S-25 36-46 11Z"/>
+  <path id="foil" d="M-42 10C-57 4-45-51-12-37S-7 18 25 16S30-14 16-24S-25-47-20-8S27 50 34 25S-21-42-39-22S-25 56 18 36S70-33 24-30S-39 42-42 10Z"/>
+ </defs>
+ <path fill="#e7e5dd" d="M0 0h400v248H0z"/>
+ <path fill="#f0eee8" d="M174 0h226v248H174z"/>
+ <rect width="400" height="248" fill="url(#dots)"/>
+ <g stroke-width="2.8" stroke="#75513c"><use href="#shape" transform="translate(87 119) scale(1.22)"/></g>
+ <g stroke="#424039" stroke-width="3">
+  <use href="#foil" transform="translate(233 64) scale(.71)"/>
+  <use href="#foil" transform="translate(338 66) scale(-.69 .69) rotate(64)"/>
+  <use href="#shape" transform="translate(232 175) scale(.69) rotate(122)"/>
+  <use href="#shape" transform="translate(342 175) scale(.71 -.71) rotate(24)"/>
+ </g>
+ <g font-size="14" fill="#594735" font-family="Helvetica,Arial,sans-serif" text-anchor="middle" font-weight="600"><text x="87" y="204" letter-spacing="1">REF</text><text x="233" y="114">A</text><text x="340" y="114">B</text><text x="233" y="227">C</text><text x="340" y="227">D</text></g>
+</svg>
